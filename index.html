@@ -4,385 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grammaire Allemande - Wechselpräpositionen & Perfekt</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-            min-height: 100vh;
-        }
-
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 2rem;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        header p {
-            font-size: 1rem;
-            opacity: 0.9;
-        }
-
-        nav {
-            background: #fff;
-            padding: 0;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        nav ul {
-            list-style: none;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        nav button {
-            background: none;
-            border: none;
-            padding: 1rem 1.5rem;
-            cursor: pointer;
-            font-size: 1rem;
-            color: #667eea;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            border-bottom: 3px solid transparent;
-        }
-
-        nav button:hover {
-            background: #f5f7fa;
-            border-bottom-color: #667eea;
-        }
-
-        nav button.active {
-            color: #764ba2;
-            border-bottom-color: #764ba2;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        section {
-            display: none;
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-            animation: fadeIn 0.5s ease-in;
-        }
-
-        section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        h2 {
-            color: #667eea;
-            margin-bottom: 1.5rem;
-            font-size: 2rem;
-            border-bottom: 3px solid #f0a500;
-            padding-bottom: 0.5rem;
-        }
-
-        h3 {
-            color: #764ba2;
-            margin-top: 1.5rem;
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .mnemonic {
-            background: #f0f4ff;
-            border-left: 4px solid #667eea;
-            padding: 1rem;
-            margin: 1rem 0;
-            border-radius: 5px;
-            font-weight: 500;
-        }
-
-        .example-box {
-            background: #f9f9f9;
-            border-left: 4px solid #764ba2;
-            padding: 1rem;
-            margin: 1rem 0;
-            border-radius: 5px;
-        }
-
-        .example-box p {
-            margin: 0.5rem 0;
-        }
-
-        .example-box em {
-            color: #f0a500;
-            font-weight: 600;
-        }
-
-        .dativ {
-            background: #d4edda;
-            padding: 0.3rem 0.6rem;
-            border-radius: 3px;
-            font-weight: 500;
-            color: #155724;
-        }
-
-        .akkusativ {
-            background: #fff3cd;
-            padding: 0.3rem 0.6rem;
-            border-radius: 3px;
-            font-weight: 500;
-            color: #856404;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-            background: white;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-
-        table th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1rem;
-            text-align: left;
-            font-weight: 600;
-        }
-
-        table td {
-            padding: 1rem;
-            border-bottom: 1px solid #ddd;
-        }
-
-        table tr:hover {
-            background: #f5f7fa;
-        }
-
-        .exercise {
-            background: #f9f9f9;
-            padding: 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-
-        .exercise-number {
-            font-weight: 600;
-            color: #764ba2;
-            margin-bottom: 0.5rem;
-        }
-
-        .exercise-text {
-            margin: 0.5rem 0;
-            font-size: 1rem;
-        }
-
-        .exercise-text.de {
-            color: #667eea;
-            font-weight: 500;
-        }
-
-        .exercise-text.fr {
-            color: #764ba2;
-            font-size: 0.95rem;
-            margin-top: 0.25rem;
-        }
-
-        .exercise-input {
-            margin: 1rem 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        input[type="text"],
-        input[type="number"],
-        select {
-            padding: 0.7rem;
-            border: 2px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        input[type="text"]:focus,
-        input[type="number"]:focus,
-        select:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .btn {
-            padding: 0.7rem 1.5rem;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-secondary {
-            background: #f0a500;
-            color: white;
-        }
-
-        .btn-secondary:hover {
-            background: #e89500;
-        }
-
-        .feedback {
-            margin-top: 1rem;
-            padding: 1rem;
-            border-radius: 5px;
-            display: none;
-            animation: slideDown 0.3s ease;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .feedback.show {
-            display: block;
-        }
-
-        .feedback.correct {
-            background: #d4edda;
-            color: #155724;
-            border: 2px solid #28a745;
-        }
-
-        .feedback.incorrect {
-            background: #f8d7da;
-            color: #721c24;
-            border: 2px solid #f5c6cb;
-        }
-
-        .score-board {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .score-board h3 {
-            color: white;
-            margin-top: 0;
-        }
-
-        .score-number {
-            font-size: 2.5rem;
-            font-weight: bold;
-        }
-
-        .explanation {
-            background: #f0f4ff;
-            padding: 1rem;
-            margin-top: 0.5rem;
-            border-radius: 5px;
-            font-size: 0.95rem;
-            color: #333;
-        }
-
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
-            }
-
-            nav ul {
-                flex-direction: column;
-            }
-
-            nav button {
-                width: 100%;
-                border-bottom: none;
-                border-right: 3px solid transparent;
-            }
-
-            nav button:hover,
-            nav button.active {
-                border-right-color: #667eea;
-                border-bottom: none;
-            }
-
-            .container {
-                padding: 1rem;
-            }
-
-            section {
-                padding: 1.5rem;
-            }
-
-            table {
-                font-size: 0.9rem;
-            }
-
-            table th,
-            table td {
-                padding: 0.7rem;
-            }
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: #666;
-            font-size: 0.9rem;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
+    <script src="jscript.js" defer></script>
 </head>
 <body>
     <header>
@@ -414,13 +37,13 @@
             <p>Ces prépositions changent de cas selon le contexte :</p>
             <div class="mnemonic">
                 <strong>💡 Moyen mnémonique :</strong> <br>
-                <strong>DATIV (Où ? - Statique)</strong> : "Die Sache liegt DORT" (La chose se trouve LÀ) <br>
-                <strong>AKKUSATIV (Où ? Vers ? - Mouvement)</strong> : "Ich gehe DORTHIN" (Je vais VERS LÀ)
+                <strong class="dativ">DATIV (Où ? - Statique)</strong> : "Die Sache liegt DORT" (La chose se trouve LÀ) <br>
+                <strong class="akkusativ">AKKUSATIV (Où ? Vers ? - Mouvement)</strong> : "Ich gehe DORTHIN" (Je vais VERS LÀ)
             </div>
 
             <h3>2️⃣ Les Mots Directionnels</h3>
             <p>Des adverbes qui précisent la direction du mouvement :</p>
-            <ul style="margin-left: 1.5rem;">
+            <ul>
                 <li><strong>rein</strong> (entrer) / <strong>raus</strong> (sortir)</li>
                 <li><strong>rauf</strong> (monter) / <strong>runter</strong> (descendre)</li>
                 <li><strong>rüber</strong> (traverser)</li>
@@ -435,7 +58,7 @@
 
             <h3>Structure du Cours</h3>
             <p>Chaque section contient :</p>
-            <ul style="margin-left: 1.5rem;">
+            <ul>
                 <li>✅ Explications claires en français et allemand</li>
                 <li>✅ Moyens mnémoniques visuels</li>
                 <li>✅ Exemples concrets et variés</li>
@@ -458,6 +81,7 @@
             </div>
 
             <h3>Les 9 Wechselpräpositionen</h3>
+            
             <div class="example-box">
                 <p><strong>1. AN (à / au)</strong> - Attaché à une surface verticale</p>
                 <p>🇩🇪 Das Bild hängt <span class="dativ">an der Wand</span> (Dativ - où ?)</p>
@@ -688,7 +312,7 @@
                 <p>🇩🇪 <em>singen</em> (chanter) → <em>ge<strong>sungen</strong></em></p>
                 <p>🇩🇪 Sie <strong>haben</strong> ein Lied <strong>gesungen</strong></p>
                 <p>🇫🇷 Ils ont chanté une chanson</p>
-<br>
+                <br>
                 <p>🇩🇪 <em>trinken</em> (boire) → <em>ge<strong>trunken</strong></em></p>
                 <p>🇩🇪 Wir <strong>haben</strong> Kaffee <strong>getrunken</strong></p>
                 <p>🇫🇷 Nous avons bu du café</p>
@@ -939,47 +563,351 @@
 
             <div class="score-board">
                 <h3>Votre Score</h3>
-                <div class="score-number" id="score">0</div>
+                <div class="score-number" id="score">0 / 20</div>
                 <p>Réponses correctes / Total</p>
             </div>
 
             <h3>Instructions</h3>
             <p>Pour chaque exercice, choisissez la bonne réponse ou remplissez le champ. Cliquez sur "Vérifier" pour voir la correction. Votre score se met à jour automatiquement.</p>
 
-            <!-- EXERCICE 1 : Choix Dativ/Akkusativ -->
+            <!-- EXERCICE 1 -->
             <div class="exercise">
                 <div class="exercise-number">Exercice 1 / 20</div>
                 <div class="exercise-text de">Das Buch liegt auf dem Tisch.</div>
-                <div class="exercise-text fr">"Das Buch liegt auf dem Tisch" - Pourquoi "Dativ" ?</div>
+                <div class="exercise-text fr">Pourquoi "dem Tisch" (Dativ) ?</div>
                 <div class="exercise-input">
                     <select id="ex1">
                         <option value="">-- Choisir --</option>
                         <option value="dativ">Dativ (Où ? - Statique)</option>
                         <option value="akkusativ">Akkusativ (Où ? Vers ? - Mouvement)</option>
                     </select>
-                    <button class="btn btn-primary" onclick="checkExercise(1, 'dativ')">Vérifier</button>
+                    <button class="btn btn-primary" onclick="checkExercise(1, 'dativ', 'Le livre EST sur la table (position statique). Pas de mouvement.')">Vérifier</button>
                 </div>
                 <div class="feedback" id="feedback1"></div>
             </div>
 
-            <!-- EXERCICE 2 : Choix Dativ/Akkusativ avec mouvement -->
+            <!-- EXERCICE 2 -->
             <div class="exercise">
                 <div class="exercise-number">Exercice 2 / 20</div>
                 <div class="exercise-text de">Ich lege das Buch auf den Tisch.</div>
-                <div class="exercise-text fr">"Ich lege das Buch auf den Tisch" - Pourquoi "Akkusativ" ?</div>
+                <div class="exercise-text fr">Pourquoi "den Tisch" (Akkusativ) ?</div>
                 <div class="exercise-input">
                     <select id="ex2">
                         <option value="">-- Choisir --</option>
                         <option value="dativ">Dativ (Où ? - Statique)</option>
                         <option value="akkusativ">Akkusativ (Où ? Vers ? - Mouvement)</option>
                     </select>
-                    <button class="btn btn-primary" onclick="checkExercise(2, 'akkusativ')">Vérifier</button>
+                    <button class="btn btn-primary" onclick="checkExercise(2, 'akkusativ', 'Je METS le livre sur la table (action, mouvement). Le livre SE DÉPLACE.')">Vérifier</button>
                 </div>
                 <div class="feedback" id="feedback2"></div>
             </div>
 
-            <!-- EXERCICE 3 : Compléter avec bonne préposition Dativ -->
+            <!-- EXERCICE 3 -->
             <div class="exercise">
                 <div class="exercise-number">Exercice 3 / 20</div>
-                <div class="exercise-text de">Der Stift liegt _____ dem Regal. (Dativ)</div>
-                <div class="exercise-text fr">Le stylo gît
+                <div class="exercise-text de">Der Stift ist _____ dem Regal. (Position)</div>
+                <div class="exercise-text fr">Le stylo est [où] dans l'étagère</div>
+                <div class="exercise-input">
+                    <select id="ex3">
+                        <option value="">-- Choisir --</option>
+                        <option value="im">im (dans)</option>
+                        <option value="ins">ins (vers dans)</option>
+                        <option value="an">an (à)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(3, 'im', 'Dativ : localisation statique. "im" = "in dem"')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <!-- EXERCICE 4 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 4 / 20</div>
+                <div class="exercise-text de">Ich stelle den Stift _____ das Regal.</div>
+                <div class="exercise-text fr">Je mets le stylo [direction] l'étagère</div>
+                <div class="exercise-input">
+                    <select id="ex4">
+                        <option value="">-- Choisir --</option>
+                        <option value="im">im (dans)</option>
+                        <option value="ins">ins (vers dans)</option>
+                        <option value="an">an (à)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(4, 'ins', 'Akkusativ : mouvement vers l\'intérieur. "ins" = "in das"')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+
+            <!-- EXERCICE 5 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 5 / 20</div>
+                <div class="exercise-text de">Die Katze sitzt _____ dem Tisch.</div>
+                <div class="exercise-text fr">Le chat s'assoit sous la table</div>
+                <div class="exercise-input">
+                    <select id="ex5">
+                        <option value="">-- Choisir --</option>
+                        <option value="unter">unter</option>
+                        <option value="neben">neben</option>
+                        <option value="über">über</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(5, 'unter', '"unter" = sous. Dativ car position statique.')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback5"></div>
+            </div>
+
+            <!-- EXERCICE 6 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 6 / 20</div>
+                <div class="exercise-text de">Das Bild hängt _____ der Wand.</div>
+                <div class="exercise-text fr">Le tableau pend au mur</div>
+                <div class="exercise-input">
+                    <select id="ex6">
+                        <option value="">-- Choisir --</option>
+                        <option value="am">am (à, dativ)</option>
+                        <option value="ans">ans (vers, akkusativ)</option>
+                        <option value="im">im (dans)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(6, 'am', '"am" = "an dem" (Dativ). Le tableau est FIXÉ au mur (statique).')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback6"></div>
+            </div>
+
+            <!-- EXERCICE 7 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 7 / 20</div>
+                <div class="exercise-text de">Ich hänge das Bild _____ die Wand.</div>
+                <div class="exercise-text fr">Je pends le tableau au mur</div>
+                <div class="exercise-input">
+                    <select id="ex7">
+                        <option value="">-- Choisir --</option>
+                        <option value="am">am (à, dativ)</option>
+                        <option value="ans">ans (vers, akkusativ)</option>
+                        <option value="auf">auf (sur)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(7, 'ans', '"ans" = "an das" (Akkusativ). Je METS le tableau EN MOUVEMENT vers le mur.')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback7"></div>
+            </div>
+
+            <!-- EXERCICE 8 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 8 / 20</div>
+                <div class="exercise-text de">Der Hund läuft _____ die Stühle.</div>
+                <div class="exercise-text fr">Le chien court entre les chaises</div>
+                <div class="exercise-input">
+                    <select id="ex8">
+                        <option value="">-- Choisir --</option>
+                        <option value="zwischen den">zwischen den (Dativ)</option>
+                        <option value="zwischen die">zwischen die (Akkusativ)</option>
+                        <option value="auf den">auf den (Akkusativ)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(8, 'zwischen die', 'Mouvement vers les chaises : Akkusativ. "zwischen die"')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback8"></div>
+            </div>
+
+            <!-- EXERCICE 9 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 9 / 20</div>
+                <div class="exercise-text de">Ich gehe _____ die Schule rein.</div>
+                <div class="exercise-text fr">Je vais dans l'école (en entrant)</div>
+                <div class="exercise-input">
+                    <select id="ex9">
+                        <option value="">-- Choisir --</option>
+                        <option value="in">in</option>
+                        <option value="im">im</option>
+                        <option value="aus">aus</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(9, 'in', '"rein" (entrer) avec mouvement. "in die" (Akkusativ).')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback9"></div>
+            </div>
+
+            <!-- EXERCICE 10 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 10 / 20</div>
+                <div class="exercise-text de">Das Kind läuft _____ dem Zimmer raus.</div>
+                <div class="exercise-text fr">L'enfant court hors de la chambre (en sortant)</div>
+                <div class="exercise-input">
+                    <select id="ex10">
+                        <option value="">-- Choisir --</option>
+                        <option value="in">in</option>
+                        <option value="aus">aus</option>
+                        <option value="über">über</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(10, 'aus', '"raus" (sortir) de la chambre. "aus dem" (origin, Dativ).')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback10"></div>
+            </div>
+
+            <!-- EXERCICE 11 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 11 / 20</div>
+                <div class="exercise-text de">Der Junge läuft die Treppe _____.</div>
+                <div class="exercise-text fr">Le garçon monte l'escalier</div>
+                <div class="exercise-input">
+                    <select id="ex11">
+                        <option value="">-- Choisir --</option>
+                        <option value="rauf">rauf (monter)</option>
+                        <option value="runter">runter (descendre)</option>
+                        <option value="raus">raus (sortir)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(11, 'rauf', '"rauf" = monter vers le haut.')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback11"></div>
+            </div>
+
+            <!-- EXERCICE 12 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 12 / 20</div>
+                <div class="exercise-text de">Das Mädchen geht die Treppe _____.</div>
+                <div class="exercise-text fr">La fille descend l'escalier</div>
+                <div class="exercise-input">
+                    <select id="ex12">
+                        <option value="">-- Choisir --</option>
+                        <option value="rauf">rauf (monter)</option>
+                        <option value="runter">runter (descendre)</option>
+                        <option value="rein">rein (entrer)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(12, 'runter', '"runter" = descendre vers le bas.')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback12"></div>
+            </div>
+
+            <!-- EXERCICE 13 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 13 / 20</div>
+                <div class="exercise-text de">Ich habe Suppe _____. (gessen / gegessen)</div>
+                <div class="exercise-text fr">J'ai mangé la soupe (Perfekt avec haben)</div>
+                <div class="exercise-input">
+                    <select id="ex13">
+                        <option value="">-- Choisir --</option>
+                        <option value="gegessen">gegessen</option>
+                        <option value="gessen">gessen</option>
+                        <option value="geessen">geessen</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(13, 'gegessen', 'Verbe fort : "essen" → "ge-gess-en". Son voyelle change (e→a) : gegessen.')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback13"></div>
+            </div>
+
+            <!-- EXERCICE 14 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 14 / 20</div>
+                <div class="exercise-text de">Ich habe einen Kuchen _____. (gemacht / gemakkt)</div>
+                <div class="exercise-text fr">J'ai fait un gâteau (Perfekt avec haben)</div>
+                <div class="exercise-input">
+                    <select id="ex14">
+                        <option value="">-- Choisir --</option>
+                        <option value="gemacht">gemacht</option>
+                        <option value="gemakkt">gemakkt</option>
+                        <option value="gemaked">gemaked</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(14, 'gemacht', 'Verbe faible : "machen" → "ge-mach-t". Radical + -t.')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback14"></div>
+            </div>
+
+            <!-- EXERCICE 15 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 15 / 20</div>
+                <div class="exercise-text de">Ich _____ ins Kino gegangen. (bin / habe)</div>
+                <div class="exercise-text fr">Je suis allé au cinéma (Perfekt avec sein)</div>
+                <div class="exercise-input">
+                    <select id="ex15">
+                        <option value="">-- Choisir --</option>
+                        <option value="bin">bin (sein)</option>
+                        <option value="habe">habe (haben)</option>
+                        <option value="werde">werde (werden)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(15, 'bin', '"gehen" = verbe de mouvement → auxiliaire SEIN. "bin"')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback15"></div>
+            </div>
+
+            <!-- EXERCICE 16 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 16 / 20</div>
+                <div class="exercise-text de">Du _____ schnell gelaufen. (bist / hast)</div>
+                <div class="exercise-text fr">Tu as couru vite (Perfekt avec sein)</div>
+                <div class="exercise-input">
+                    <select id="ex16">
+                        <option value="">-- Choisir --</option>
+                        <option value="bist">bist (sein)</option>
+                        <option value="hast">hast (haben)</option>
+                        <option value="wirst">wirst (werden)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(16, 'bist', '"laufen" = verbe de mouvement → auxiliaire SEIN. "bist" (du)')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback16"></div>
+            </div>
+
+            <!-- EXERCICE 17 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 17 / 20</div>
+                <div class="exercise-text de">Wir _____ Kaffee getrunken. (sind / haben)</div>
+                <div class="exercise-text fr">Nous avons bu du café (Perfekt avec haben)</div>
+                <div class="exercise-input">
+                    <select id="ex17">
+                        <option value="">-- Choisir --</option>
+                        <option value="haben">haben</option>
+                        <option value="sind">sind</option>
+                        <option value="werdet">werdet</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(17, 'haben', '"trinken" = action, pas de mouvement → HABEN. "haben" (wir)')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback17"></div>
+            </div>
+
+            <!-- EXERCICE 18 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 18 / 20</div>
+                <div class="exercise-text de">Er _____ nach Berlin gefahren. (ist / hat)</div>
+                <div class="exercise-text fr">Il est allé à Berlin en voiture (Perfekt avec sein)</div>
+                <div class="exercise-input">
+                    <select id="ex18">
+                        <option value="">-- Choisir --</option>
+                        <option value="ist">ist (sein)</option>
+                        <option value="hat">hat (haben)</option>
+                        <option value="wird">wird (werden)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(18, 'ist', '"fahren" = verbe de mouvement/voyage → SEIN. "ist" (er)')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback18"></div>
+            </div>
+
+            <!-- EXERCICE 19 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 19 / 20</div>
+                <div class="exercise-text de">Das Kind _____ schnell gewachsen. (ist / hat)</div>
+                <div class="exercise-text fr">L'enfant a grandi vite (Perfekt avec sein)</div>
+                <div class="exercise-input">
+                    <select id="ex19">
+                        <option value="">-- Choisir --</option>
+                        <option value="ist">ist (sein)</option>
+                        <option value="hat">hat (haben)</option>
+                        <option value="wird">wird (werden)</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(19, 'ist', '"wachsen" = changement d\'état → SEIN. "ist" (das Kind)')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback19"></div>
+            </div>
+
+            <!-- EXERCICE 20 -->
+            <div class="exercise">
+                <div class="exercise-number">Exercice 20 / 20</div>
+                <div class="exercise-text de">Sie _____ ein Lied gesungen. (haben / sind)</div>
+                <div class="exercise-text fr">Ils ont chanté une chanson (Perfekt avec haben)</div>
+                <div class="exercise-input">
+                    <select id="ex20">
+                        <option value="">-- Choisir --</option>
+                        <option value="haben">haben</option>
+                        <option value="sind">sind</option>
+                        <option value="werdet">werdet</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="checkExercise(20, 'haben', '"singen" = action musicale, pas de mouvement → HABEN. "haben" (sie)')">Vérifier</button>
+                </div>
+                <div class="feedback" id="feedback20"></div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
